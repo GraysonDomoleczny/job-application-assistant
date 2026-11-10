@@ -1,4 +1,4 @@
-# Cover-Letter Creator
+# Job Application Assistant
 
 A Python-based application designed to streamline job applications by extracting information from job postings and organizing it for tailored cover-letter creation.
 
@@ -6,7 +6,7 @@ This project is actively under development, with ongoing improvements and regula
 
 ## Overview
 
-The Cover-Letter Creator combines a Python backend with a Chrome extension to simplify the process of gathering job-posting information and preparing tailored application materials. The project focuses on application development, browser integration, API communication, and workflow automation.
+The Job Application Assistant combines a Python backend with a Chrome extension to simplify the process of gathering job-posting information and preparing tailored application materials. The project focuses on application development, browser integration, API communication, and workflow automation.
 
 ## Technologies
 
