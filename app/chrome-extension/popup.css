@@ -1,0 +1,13 @@
+body {
+	width: 150px;
+}
+
+button,
+div,
+input {
+	display: block;
+}
+
+.bold-text {
+	font-weight: bold;
+}

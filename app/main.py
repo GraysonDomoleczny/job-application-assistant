@@ -37,11 +37,12 @@ async def recieve_job(job: dict):
 
         date_today = date.today().strftime("%B %d, %Y")
 
+        # Updates cover letter information
         doc_service.documents().batchUpdate(
             documentId=doc_id,
             body={
                 "requests": [
-                    # job description
+                    # Job description
                     {"insertText": {"location": {"index": 275}, "text": description}},
                     # job title
                     {
@@ -50,7 +51,7 @@ async def recieve_job(job: dict):
                         }
                     },
                     {"insertText": {"location": {"index": 242}, "text": job["title"]}},
-                    # job location
+                    # Job location
                     {
                         "deleteContentRange": {
                             "range": {"startIndex": 222, "endIndex": 236}
@@ -62,13 +63,13 @@ async def recieve_job(job: dict):
                             "text": job["location"],
                         }
                     },
-                    # job address
+                    # Job address
                     {
                         "deleteContentRange": {
                             "range": {"startIndex": 207, "endIndex": 222}
                         }
                     },
-                    # job organization
+                    # Job organization
                     {
                         "deleteContentRange": {
                             "range": {"startIndex": 194, "endIndex": 206}
@@ -80,14 +81,14 @@ async def recieve_job(job: dict):
                             "text": job["organization"],
                         }
                     },
-                    # todays data
+                    # Todays data
                     {
                         "deleteContentRange": {
                             "range": {"startIndex": 177, "endIndex": 193}
                         }
                     },
                     {"insertText": {"location": {"index": 177}, "text": date_today}},
-                    # key words
+                    # Key words
                     {
                         "deleteContentRange": {
                             "range": {"startIndex": 20, "endIndex": 51}
@@ -98,7 +99,7 @@ async def recieve_job(job: dict):
             },
         ).execute()
 
-    if job["action"] == "logToSpreadsheet":
+    elif job["action"] == "logToSpreadsheet":
         sheet_service, sheet_id = google_sheet_access()
 
         sheet_response = (
@@ -116,7 +117,7 @@ async def recieve_job(job: dict):
 
         sheet_range = sheet_response["updates"]["updatedRange"]
 
-        sheet_row = (
+        sheet_verification = (
             sheet_service.spreadsheets()
             .values()
             .get(
@@ -126,4 +127,29 @@ async def recieve_job(job: dict):
             .execute()
         )
 
-        sheet_verification = sheet_row.get("values")[0]
+        verification_values = sheet_verification["values"][0]
+        print(sheet_verification)
+        return {
+            "sheet_verification": f"{verification_values[0]} | {verification_values[1]}"
+        }
+
+    elif job["action"] == "isInSpreadsheet":
+        print("recieved")
+        sheet_service, sheet_id = google_sheet_access()
+
+        sheet_data = (
+            sheet_service.spreadsheets()
+            .values()
+            .get(spreadsheetId=sheet_id, range="Sheet1!A:B")
+            .execute()
+        )
+
+        sheet_entries = [
+            entry[1]
+            for entry in sheet_data["values"]
+            if entry[0] == job["organization"]
+        ]
+
+        already_applied = "Yes" if job["title"] in sheet_entries else "No"
+
+        return {"sheet_entries": sheet_entries, "already_applied": already_applied}

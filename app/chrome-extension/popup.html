@@ -1,20 +1,26 @@
 <html>
+	<head>
+		<link rel="stylesheet" href="popup.css" />
+	</head>
 
-<body>
-  <h3>Cover Letter Creator</h3>
+	<body>
+		<h3>Cover Letter Creator</h3>
 
-  <button id="generateLetter">Generate Cover Letter</button>
-  <button id="logToSpreadsheet">Log to Spreadsheet</button>
+		<button id="generateLetter">Generate Cover Letter</button>
+		<button id="logToSpreadsheet">Log to Spreadsheet</button>
 
-  <button id="linkedinToClipboard">LinkedIn</button>
-  <button id="githubToClipboard">GitHub</button>
-  <button id="lewisDescToClipboard">Lewis (Romeoville)</button>
-  <button id="codDescToClipboard">COD (Glen Ellyn)</button>
-  <button id="reyesAddressToClipboard">Reyes (Rosemont)</button>
-  <button id="reyesDescriptionToClipboard">Reyes Description</button>
+		<button id="linkedinToClipboard">LinkedIn</button>
+		<button id="githubToClipboard">GitHub</button>
+		<button id="lewisDescToClipboard">Lewis (Romeoville)</button>
+		<button id="codDescToClipboard">COD (Glen Ellyn)</button>
+		<button id="reyesAddressToClipboard">Reyes (Rosemont)</button>
+		<button id="reyesDescriptionToClipboard">Reyes Description</button>
 
-  <script src="popup.js"></script>
-  <script src="clipboard.js"></script>
-</body>
+		<div id="sheetVerification"></div>
+		<div id="sheetEntries"></div>
+		<div id="alreadyApplied" class="bold-text"></div>
 
+		<script src="popup.js"></script>
+		<script src="clipboard.js"></script>
+	</body>
 </html>
