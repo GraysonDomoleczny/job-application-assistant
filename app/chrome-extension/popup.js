@@ -1,22 +1,70 @@
 let job_posting;
+const ignored_jobs = ["TalentHop"];
 
-chrome.runtime.onMessage.addListener((message) => {
-	if (message.type === "JOB_DATA") {
-		job_posting = message.job_posting;
+// Gets the active tab ID, and the domain of the current webpage.
+chrome.tabs.query({ active: true, currentWindow: true }, async (tabs) => {
+	const tabId = tabs[0].id;
+	const domain = new URL(tabs[0].url).hostname;
 
-		job_posting.action = "isInSpreadsheet";
-		isInSpreadsheet(job_posting);
+	if (domain.endsWith("linkedin.com")) {
+		chrome.scripting.executeScript({
+			target: { tabId, allFrames: true },
+			args: [ignored_jobs],
+			func: (ignored_jobs) => {
+				const cards = document.querySelectorAll(
+					'[componentkey*="job-card-component-ref-"]:not([tabindex="0"])',
+				);
+
+				cards.forEach((card) => {
+					if (
+						ignored_jobs.some((job) =>
+							card.textContent.includes(job),
+						)
+					) {
+						card.style.display = "none";
+					}
+				});
+			},
+		});
+
+		const address =
+			document.querySelector("asdasdasdasdasd")?.innerText ?? "Not Found";
+
+		const description =
+			document.querySelector('[data-testid="expandable-text-box"]')
+				?.innerText ?? "Not Found";
+
+		// Breaks apart data and finds index where location is present then extracts location from string
+		const locationInfo =
+			document.querySelector("[data-sdui-screen]")?.innerText ?? "";
+		const locationSegment = locationInfo
+			.split("\n\n")
+			.find((line) => line.includes("people clicked apply"));
+		const location = locationSegment?.split(/[·]/)[0].trim() ?? "Not Found";
+
+		const organization =
+			document.querySelector('[aria-label^="Company, "]')?.innerText ??
+			"Not Found";
+		const title =
+			document.querySelector('[href*="/jobs/view/"]')?.innerText ??
+			"Not Found";
+
+		job_posting = {
+			address,
+			description,
+			location,
+			organization,
+			title,
+		};
+
+		isInSpreadsheet();
 	}
 });
 
-async function isInSpreadsheet(data) {
-	const response = await fetch("http://127.0.0.1:8000/", {
-		method: "POST",
-		headers: { "Content-Type": "application/json" },
-		body: JSON.stringify(data),
-	});
+async function isInSpreadsheet() {
+	job_posting.action = "isInSpreadsheet";
 
-	const sheet_entries_data = await response.json();
+	const sheet_entries_data = await sendData();
 
 	let container;
 
@@ -35,33 +83,12 @@ async function isInSpreadsheet(data) {
 	container.appendChild(div);
 }
 
-// Gets the active tab ID, and the domain of the current webpage.
-chrome.tabs.query({ active: true, currentWindow: true }, async (tabs) => {
-	const tabId = tabs[0].id;
-	const domain = new URL(tabs[0].url).hostname;
-
-	if (domain.endsWith("linkedin.com")) {
-		await chrome.scripting.executeScript({
-			target: { tabId: tabId },
-			files: ["job-sites/linkedin.js"],
-		});
-	} else if (domain.endsWith("icims.com")) {
-		const response = await fetch("http://127.0.0.1:8000/personal");
-		const personal = await response.json();
-
-		await chrome.tabs.sendMessage(tabId, {
-			type: "PERSONAL",
-			personal: personal,
-		});
-	}
-});
-
 // Sends job data to the local Python backend as a POST request.
-async function sendData(data) {
+async function sendData() {
 	const response = await fetch("http://127.0.0.1:8000/", {
 		method: "POST",
 		headers: { "Content-Type": "application/json" },
-		body: JSON.stringify(data),
+		body: JSON.stringify(job_posting),
 	});
 
 	return await response.json();
@@ -70,14 +97,14 @@ async function sendData(data) {
 // Handles button clicks by specifying the requested action and sending the job data.
 document.getElementById("generateLetter").addEventListener("click", () => {
 	job_posting.action = "generateLetter";
-	sendData(job_posting);
+	sendData();
 });
 
 document
 	.getElementById("logToSpreadsheet")
 	.addEventListener("click", async () => {
 		job_posting.action = "logToSpreadsheet";
-		const result = await sendData(job_posting);
+		const result = await sendData();
 
 		const container = document.getElementById("sheetVerification");
 		container.innerHTML = "";

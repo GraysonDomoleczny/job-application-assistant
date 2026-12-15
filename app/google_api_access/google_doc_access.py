@@ -43,7 +43,7 @@ def google_doc_access(job):
         drive_service.files()
         .copy(
             fileId=DOC_ID,
-            body={"name": f"Cover Letter_{job["organization"]}_{job["title"]}"},
+            body={"name": f"Cover-Letter_{job["title"]}"},
         )
         .execute()
     )

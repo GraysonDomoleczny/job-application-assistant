@@ -1,7 +1,8 @@
-__pycache__/
+__pycache__
 credentials.json
 token.json
 .vscode
 .venv
 candidate_background.txt
 .env
+commit.txt

@@ -10,6 +10,8 @@ import os
 load_dotenv()
 app = FastAPI()
 
+# AUTO GIVE 5 SKILLS
+
 
 @app.get("/personal")
 def get_personal():
@@ -129,9 +131,7 @@ async def recieve_job(job: dict):
 
         verification_values = sheet_verification["values"][0]
         print(sheet_verification)
-        return {
-            "sheet_verification": f"{verification_values[0]} | {verification_values[1]}"
-        }
+        return {"sheet_verification": verification_values[1]}
 
     elif job["action"] == "isInSpreadsheet":
         print("recieved")
