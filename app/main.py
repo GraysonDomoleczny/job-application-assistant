@@ -10,8 +10,6 @@ import os
 load_dotenv()
 app = FastAPI()
 
-# AUTO GIVE 5 SKILLS
-
 
 @app.get("/personal")
 def get_personal():

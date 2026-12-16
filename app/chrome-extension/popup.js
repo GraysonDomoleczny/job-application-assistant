@@ -1,5 +1,15 @@
 let job_posting;
-const ignored_jobs = ["TalentHop"];
+const ignored_jobs = [
+	"TalentHop",
+	"Remote Hunter",
+	"Torentify",
+	"AgileGrid Solutions",
+	"TaskVerse",
+	"Haystack",
+	"Talemexa",
+	"Motion Recruitment",
+	"Netrolynx AI",
+];
 
 // Gets the active tab ID, and the domain of the current webpage.
 chrome.tabs.query({ active: true, currentWindow: true }, async (tabs) => {
@@ -7,8 +17,8 @@ chrome.tabs.query({ active: true, currentWindow: true }, async (tabs) => {
 	const domain = new URL(tabs[0].url).hostname;
 
 	if (domain.endsWith("linkedin.com")) {
-		chrome.scripting.executeScript({
-			target: { tabId, allFrames: true },
+		const results = await chrome.scripting.executeScript({
+			target: { tabId },
 			args: [ignored_jobs],
 			func: (ignored_jobs) => {
 				const cards = document.querySelectorAll(
@@ -24,39 +34,44 @@ chrome.tabs.query({ active: true, currentWindow: true }, async (tabs) => {
 						card.style.display = "none";
 					}
 				});
+
+				const address =
+					document.querySelector("asdasdasdasdasd")?.innerText ??
+					"Not Found";
+
+				const description =
+					document.querySelector(
+						'[data-testid="expandable-text-box"]',
+					)?.innerText ?? "Not Found";
+
+				// Breaks apart data and finds index where location is present then extracts location from string
+				const locationInfo =
+					document.querySelector("[data-sdui-screen]")?.innerText ??
+					"";
+				const locationSegment = locationInfo
+					.split("\n\n")
+					.find((line) => line.includes("people clicked apply"));
+				const location =
+					locationSegment?.split(/[·]/)[0].trim() ?? "Not Found";
+
+				const organization =
+					document.querySelector('[aria-label^="Company, "]')
+						?.innerText ?? "Not Found";
+
+				const title =
+					document.querySelector('[href*="/jobs/view/"]')
+						?.innerText ?? "Not Found";
+
+				return {
+					address,
+					description,
+					location,
+					organization,
+					title,
+				};
 			},
 		});
-
-		const address =
-			document.querySelector("asdasdasdasdasd")?.innerText ?? "Not Found";
-
-		const description =
-			document.querySelector('[data-testid="expandable-text-box"]')
-				?.innerText ?? "Not Found";
-
-		// Breaks apart data and finds index where location is present then extracts location from string
-		const locationInfo =
-			document.querySelector("[data-sdui-screen]")?.innerText ?? "";
-		const locationSegment = locationInfo
-			.split("\n\n")
-			.find((line) => line.includes("people clicked apply"));
-		const location = locationSegment?.split(/[·]/)[0].trim() ?? "Not Found";
-
-		const organization =
-			document.querySelector('[aria-label^="Company, "]')?.innerText ??
-			"Not Found";
-		const title =
-			document.querySelector('[href*="/jobs/view/"]')?.innerText ??
-			"Not Found";
-
-		job_posting = {
-			address,
-			description,
-			location,
-			organization,
-			title,
-		};
-
+		job_posting = results[0].result;
 		isInSpreadsheet();
 	}
 });

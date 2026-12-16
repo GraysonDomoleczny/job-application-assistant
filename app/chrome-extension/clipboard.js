@@ -34,7 +34,7 @@ document
 	.getElementById("reyesAddressToClipboard")
 	.addEventListener("click", async () => {
 		await navigator.clipboard.writeText(
-			"6250 North River Road, Rosemont, Illinois 60018, United States",
+			"6250 North River Road, Rosemont, Cook County, Illinois 60018, United States",
 		);
 	});
 
