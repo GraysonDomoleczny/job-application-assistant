@@ -132,7 +132,6 @@ async def recieve_job(job: dict):
         return {"sheet_verification": verification_values[1]}
 
     elif job["action"] == "isInSpreadsheet":
-        print("recieved")
         sheet_service, sheet_id = google_sheet_access()
 
         sheet_data = (
