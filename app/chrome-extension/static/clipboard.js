@@ -1,50 +1,40 @@
-document
-	.getElementById("linkedinToClipboard")
-	.addEventListener("click", async () => {
-		await navigator.clipboard.writeText(
-			"https://www.linkedin.com/in/grayson-domoleczny-8a4456351",
-		);
-	});
+let profile = null;
 
-document
-	.getElementById("githubToClipboard")
-	.addEventListener("click", async () => {
-		await navigator.clipboard.writeText(
-			"https://github.com/GraysonDomoleczny",
-		);
-	});
+async function loadProfile() {
+	const response = await fetch(chrome.runtime.getURL("profile.json"));
 
-document
-	.getElementById("lewisDescToClipboard")
-	.addEventListener("click", async () => {
-		await navigator.clipboard.writeText(
-			"Bachelor of Science (BS) in Information Technology, graduated Summa Cum Laude. Completed coursework focused on programming, databases, networking, cybersecurity, and information technology.",
-		);
-	});
+	profile = await response.json();
+}
 
-document
-	.getElementById("codDescToClipboard")
-	.addEventListener("click", async () => {
-		await navigator.clipboard.writeText(
-			"Associate of Applied Science (AAS) in Computer and Information Technology, graduated Summa Cum Laude. Completed coursework and technical training in networking, cybersecurity, Linux, Windows administration, programming, and systems troubleshooting.",
-		);
-	});
+loadProfile();
 
-document
-	.getElementById("reyesAddressToClipboard")
-	.addEventListener("click", async () => {
-		await navigator.clipboard.writeText(
-			"6250 North River Road, Rosemont, Cook County, Illinois 60018, United States",
-		);
-	});
+async function copyToClipboard(value) {
+	await navigator.clipboard.writeText(value);
+}
 
-document
-	.getElementById("reyesDescriptionToClipboard")
-	.addEventListener("click", async () => {
-		await navigator.clipboard
-			.writeText(`- Developed a Python-based MVC application using FastAPI and SQLAlchemy to retrieve, transform, and store driver, vehicle, route, and site data from both XRS and Omnitracs OT1 systems in SQL databases for migration validation.
-- Built integrations with XRS SOAP/XML services and OT1 REST/JSON APIs, using API token authentication for OT1 and creating SQL tables and queries to organize and compare data between the two systems.
-- Standardized inconsistent data formats and mapped fields between XRS and OT1, researching field relationships and consulting coworkers when equivalent fields were unclear; created placeholder fields for data without current equivalents to support future migration requirements.
-- Developed a repeatable validation process to compare data between XRS and OT1 and verify that information was transferred accurately and consistently during the migration.
-- Independently downloaded and analyzed 497 Microsoft Orchestrator runbooks using AI-assisted tools, creating an executive overview document to support planning for the migration of on-premises systems to the cloud.`);
+const clipboardButtons = {
+	linkedinToClipboard: () => profile.personal.links.linkedin,
+	githubToClipboard: () => profile.personal.links.github,
+	lewisDescToClipboard: () => profile.education[0].summary,
+	codDescToClipboard: () => profile.education[1].summary,
+	reyesAddressToClipboard: () =>
+		[
+			profile.experience[0].location.addressLine1,
+			profile.experience[0].location.addressLine2,
+			profile.experience[0].location.city,
+			profile.experience[0].location.state,
+			profile.experience[0].location.zipCode,
+			profile.experience[0].location.country,
+		]
+			.filter(Boolean)
+			.join(", "),
+	reyesResponsibilitiesToClipboard: () =>
+		profile.experience[0].responsibilities,
+	reyesDescriptionToClipboard: () => profile.experience[0].summary,
+};
+
+Object.entries(clipboardButtons).forEach(([id, getValue]) => {
+	document.getElementById(id).addEventListener("click", () => {
+		copyToClipboard(getValue());
 	});
+});

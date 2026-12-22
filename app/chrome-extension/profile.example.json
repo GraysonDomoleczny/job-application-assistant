@@ -1,0 +1,118 @@
+{
+	"personal": {
+		"firstName": "",
+		"middleName": "",
+		"lastName": "",
+		"dateOfBirth": "",
+		"links": {
+			"linkedin": "",
+			"github": "",
+			"portfolio": ""
+		},
+		"contact": {
+			"emails": [
+				{
+					"type": "personal",
+					"emailAddress": ""
+				}
+			],
+			"phones": [
+				{
+					"type": "mobile",
+					"category": "personal",
+					"countryCode": "",
+					"phoneNumber": ""
+				}
+			]
+		},
+		"location": {
+			"addressLine1": "",
+			"addressLine2": "",
+			"city": "",
+			"state": "",
+			"zipCode": "",
+			"country": ""
+		},
+		"languages": [
+			{
+				"language": "",
+				"proficiency": ""
+			}
+		]
+	},
+	"education": [
+		{
+			"institution": "",
+			"degree": "",
+			"major": "",
+			"status": "",
+			"startDate": "",
+			"graduationDate": "",
+			"gpa": "",
+			"honors": "",
+			"location": {
+				"addressLine1": "",
+				"addressLine2": "",
+				"city": "",
+				"state": "",
+				"zipCode": "",
+				"country": ""
+			},
+			"contact": {
+				"emails": [],
+				"phones": [
+					{
+						"type": "office",
+						"category": "institution",
+						"countryCode": "",
+						"phoneNumber": ""
+					}
+				]
+			},
+			"summary": ""
+		}
+	],
+	"experience": [
+		{
+			"company": "",
+			"position": "",
+			"type": "",
+			"status": "",
+			"startDate": "",
+			"endDate": "",
+			"reasonForLeaving": "",
+			"location": {
+				"addressLine1": "",
+				"addressLine2": "",
+				"city": "",
+				"state": "",
+				"zipCode": "",
+				"country": ""
+			},
+			"contact": {
+				"emails": [],
+				"phones": [
+					{
+						"type": "office",
+						"category": "company",
+						"countryCode": "",
+						"phoneNumber": ""
+					}
+				]
+			},
+			"supervisor": {
+				"name": "",
+				"contact": {
+					"emails": [],
+					"phones": []
+				}
+			},
+			"responsibilities": "",
+			"summary": ""
+		}
+	],
+	"credentials": {
+		"username": "",
+		"password": ""
+	}
+}

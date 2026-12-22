@@ -5,22 +5,9 @@ from app.ollama_generation import ollama_generation
 import webbrowser
 from datetime import date
 from dotenv import load_dotenv
-import os
 
 load_dotenv()
 app = FastAPI()
-
-
-@app.get("/personal")
-def get_personal():
-    return {
-        "username": os.getenv("JOB_USERNAME"),
-        "password": os.getenv("JOB_PASSWORD"),
-        "address1": os.getenv("JOB_ADDRESS_1"),
-        "address2": os.getenv("JOB_ADDRESS_2"),
-        "city": os.getenv("JOB_CITY"),
-        "zipcode": os.getenv("JOB_ZIPCODE"),
-    }
 
 
 @app.post("/")
