@@ -6,20 +6,26 @@ document
 			currentWindow: true,
 		});
 
-		let profile = null;
+		const profileResponse = await fetch(
+			chrome.runtime.getURL("profile.json"),
+		);
+		const profile = await profileResponse.json();
 
-		async function loadProfile() {
-			const response = await fetch(chrome.runtime.getURL("profile.json"));
-
-			profile = await response.json();
-		}
-
-		await loadProfile();
+		const mappingResponse = await fetch(
+			chrome.runtime.getURL("field_mappings.json"),
+		);
+		const fieldMappings = await mappingResponse.json();
 
 		await chrome.scripting.executeScript({
 			target: { tabId: tab.id },
-			args: [profile],
-			func: async (profile) => {
+			args: [fieldMappings, profile],
+			func: async (fieldMappings, profile) => {
+				function getValue(object, path) {
+					return path
+						.split(".")
+						.reduce((current, key) => current[key], object);
+				}
+
 				function getAttributes(attribute) {
 					return [
 						attribute.name,
@@ -65,41 +71,6 @@ document
 					});
 				}
 
-				const fieldMappings = {
-					firstName: {
-						keywords: ["firstname"],
-						value: profile.personal.firstName,
-					},
-					middleName: {
-						keywords: ["middlename"],
-						value: profile.personal.middleName,
-					},
-					lastName: {
-						keywords: ["lastname"],
-						value: profile.personal.lastName,
-					},
-					addressLine1: {
-						keywords: ["addressline1"],
-						value: profile.personal.location.addressLine1,
-					},
-					city: {
-						keywords: ["city"],
-						value: profile.personal.location.city,
-					},
-					state: {
-						keywords: ["countryregion"],
-						value: profile.personal.location.state,
-					},
-					zipCode: {
-						keywords: ["postalcode"],
-						value: profile.personal.location.zipCode,
-					},
-					referralSource: {
-						keywords: ["source"],
-						value: profile.miscellaneous.referralSource,
-					},
-				};
-
 				const fields = document.querySelectorAll(
 					"input, select, textarea, button",
 				);
@@ -116,8 +87,9 @@ document
 								attributes.includes(keyword),
 							)
 						) {
-							field.value = mapping.value;
+							const value = getValue(profile, mapping.path);
 
+							field.value = value;
 							break;
 						} else if (
 							field.tagName === "BUTTON" &&
@@ -125,13 +97,15 @@ document
 								attributes.includes(keyword),
 							)
 						) {
+							const value = getValue(profile, mapping.path);
+
 							field.click();
 
 							const options = await waitForOptions();
 
-							const values = Array.isArray(mapping.value)
-								? mapping.value
-								: [mapping.value];
+							const values = Array.isArray(value)
+								? value
+								: [value];
 
 							const matchingOption = [...options].find((option) =>
 								values.some(

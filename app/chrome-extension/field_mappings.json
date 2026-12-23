@@ -1,0 +1,334 @@
+{
+	"firstName": {
+		"keywords": ["firstname"],
+		"path": "personal.firstName"
+	},
+	"middleName": {
+		"keywords": ["middlename"],
+		"path": "personal.middleName"
+	},
+	"lastName": {
+		"keywords": ["lastname"],
+		"path": "personal.lastName"
+	},
+	"dateOfBirth": {
+		"keywords": [],
+		"path": "personal.dateOfBirth"
+	},
+	"linkedin": {
+		"keywords": [],
+		"path": "personal.links.linkedin"
+	},
+	"github": {
+		"keywords": [],
+		"path": "personal.links.github"
+	},
+	"portfolio": {
+		"keywords": [],
+		"path": "personal.links.portfolio"
+	},
+	"emailtype1": {
+		"keywords": [],
+		"path": "personal.contact.emails.0.type"
+	},
+	"emailaddress1": {
+		"keywords": [],
+		"path": "personal.contact.emails.0.emailAddress"
+	},
+	"phoneType1": {
+		"keywords": [],
+		"path": "personal.contact.phones.0.type"
+	},
+	"phoneCategory1": {
+		"keywords": [],
+		"path": "personal.contact.phones.0.category"
+	},
+	"phoneCountryCode1": {
+		"keywords": [],
+		"path": "personal.contact.phones.0.countryCode"
+	},
+	"phoneNumber1": {
+		"keywords": [],
+		"path": "personal.contact.phones.0.phoneNumber"
+	},
+	"addressLine1": {
+		"keywords": ["addressline1"],
+		"path": "personal.location.addressLine1"
+	},
+	"addressLine2": {
+		"keywords": [],
+		"path": "personal.location.addressLine2"
+	},
+	"city": {
+		"keywords": ["city"],
+		"path": "personal.location.city"
+	},
+	"state": {
+		"keywords": ["countryregion"],
+		"path": "personal.location.state"
+	},
+	"zipCode": {
+		"keywords": ["postalcode"],
+		"path": "personal.location.zipCode"
+	},
+	"country": {
+		"keywords": [],
+		"path": "personal.location.country"
+	},
+	"language1": {
+		"keywords": [],
+		"path": "personal.languages.0.language"
+	},
+	"languageProficiency1": {
+		"keywords": [],
+		"path": "personal.languages.0.proficiency"
+	},
+
+	"institution1": {
+		"keywords": [],
+		"path": "education.0.institution"
+	},
+	"degree1": {
+		"keywords": [],
+		"path": "education.0.degree"
+	},
+	"major1": {
+		"keywords": [],
+		"path": "education.0.major"
+	},
+	"status1": {
+		"keywords": [],
+		"path": "education.0.status"
+	},
+	"startDate1": {
+		"keywords": [],
+		"path": "education.0.startDate"
+	},
+	"graduationDate1": {
+		"keywords": [],
+		"path": "education.0.graduationDate"
+	},
+	"gpa1": {
+		"keywords": [],
+		"path": "education.0.gpa"
+	},
+	"honors1": {
+		"keywords": [],
+		"path": "education.0.honors"
+	},
+	"institution1AddressLine1": {
+		"keywords": [],
+		"path": "education.0.location.addressLine1"
+	},
+	"institution1AddressLine2": {
+		"keywords": [],
+		"path": "education.0.location.addressLine2"
+	},
+	"institution1City": {
+		"keywords": [],
+		"path": "education.0.location.city"
+	},
+	"institution1State": {
+		"keywords": [],
+		"path": "education.0.location.state"
+	},
+	"institution1ZipCode": {
+		"keywords": [],
+		"path": "education.0.location.zipCode"
+	},
+	"institution1Country": {
+		"keywords": [],
+		"path": "education.0.location.country"
+	},
+	"institution1PhoneType1": {
+		"keywords": [],
+		"path": "education.0.contact.phones.0.type"
+	},
+	"institution1PhoneCategory1": {
+		"keywords": [],
+		"path": "education.0.contact.phones.0.category"
+	},
+	"institution1PhoneCountryCode1": {
+		"keywords": [],
+		"path": "education.0.contact.phones.0.countryCode"
+	},
+	"institution1PhoneNumber1": {
+		"keywords": [],
+		"path": "education.0.contact.phones.0.phoneNumber"
+	},
+	"institution1Summary": {
+		"keywords": [],
+		"path": "education.0.summary"
+	},
+
+	"institution2": {
+		"keywords": [],
+		"path": "education.1.institution"
+	},
+	"degree2": {
+		"keywords": [],
+		"path": "education.1.degree"
+	},
+	"major2": {
+		"keywords": [],
+		"path": "education.1.major"
+	},
+	"status2": {
+		"keywords": [],
+		"path": "education.1.status"
+	},
+	"startDate2": {
+		"keywords": [],
+		"path": "education.1.startDate"
+	},
+	"graduationDate2": {
+		"keywords": [],
+		"path": "education.1.graduationDate"
+	},
+	"gpa2": {
+		"keywords": [],
+		"path": "education.1.gpa"
+	},
+	"honors2": {
+		"keywords": [],
+		"path": "education.1.honors"
+	},
+	"institution2AddressLine1": {
+		"keywords": [],
+		"path": "education.1.location.addressLine1"
+	},
+	"institution2AddressLine2": {
+		"keywords": [],
+		"path": "education.1.location.addressLine2"
+	},
+	"institution2City": {
+		"keywords": [],
+		"path": "education.1.location.city"
+	},
+	"institution2State": {
+		"keywords": [],
+		"path": "education.1.location.state"
+	},
+	"institution2ZipCode": {
+		"keywords": [],
+		"path": "education.1.location.zipCode"
+	},
+	"institution2Country": {
+		"keywords": [],
+		"path": "education.1.location.country"
+	},
+	"institution2PhoneType1": {
+		"keywords": [],
+		"path": "education.1.contact.phones.0.type"
+	},
+	"institution2PhoneCategory1": {
+		"keywords": [],
+		"path": "education.1.contact.phones.0.category"
+	},
+	"institution2PhoneCountryCode1": {
+		"keywords": [],
+		"path": "education.1.contact.phones.0.countryCode"
+	},
+	"institution2PhoneNumber1": {
+		"keywords": [],
+		"path": "education.1.contact.phones.0.phoneNumber"
+	},
+	"institution2Summary": {
+		"keywords": [],
+		"path": "education.1.summary"
+	},
+
+	"experience1Company": {
+		"keywords": [],
+		"path": "experience.0.company"
+	},
+	"experience1Position": {
+		"keywords": [],
+		"path": "experience.0.position"
+	},
+	"experience1Type": {
+		"keywords": [],
+		"path": "experience.0.type"
+	},
+	"experience1Status": {
+		"keywords": [],
+		"path": "experience.0.status"
+	},
+	"experience1StartDate": {
+		"keywords": [],
+		"path": "experience.0.startDate"
+	},
+	"experience1EndDate": {
+		"keywords": [],
+		"path": "experience.0.endDate"
+	},
+	"experience1ReasonForLeaving": {
+		"keywords": [],
+		"path": "experience.0.reasonForLeaving"
+	},
+	"experience1AddressLine1": {
+		"keywords": [],
+		"path": "experience.0.location.addressLine1"
+	},
+	"experience1AddressLine2": {
+		"keywords": [],
+		"path": "experience.0.location.addressLine2"
+	},
+	"experience1City": {
+		"keywords": [],
+		"path": "experience.0.location.city"
+	},
+	"experience1State": {
+		"keywords": [],
+		"path": "experience.0.location.state"
+	},
+	"experience1ZipCode": {
+		"keywords": [],
+		"path": "experience.0.location.zipCode"
+	},
+	"experience1Country": {
+		"keywords": [],
+		"path": "experience.0.location.country"
+	},
+	"experience1PhoneType1": {
+		"keywords": [],
+		"path": "experience.0.contact.phones.0.type"
+	},
+	"experience1PhoneCategory1": {
+		"keywords": [],
+		"path": "experience.0.contact.phones.0.category"
+	},
+	"experience1PhoneCountryCode1": {
+		"keywords": [],
+		"path": "experience.0.contact.phones.0.countryCode"
+	},
+	"experience1PhoneNumber1": {
+		"keywords": [],
+		"path": "experience.0.contact.phones.0.phoneNumber"
+	},
+	"experience1Supervisor1Name": {
+		"keywords": [],
+		"path": "experience.0.supervisors.0.name"
+	},
+	"experience1Responsibilities": {
+		"keywords": [],
+		"path": "experience.0.responsibilities"
+	},
+	"experience1Summary": {
+		"keywords": [],
+		"path": "experience.0.summary"
+	},
+
+	"miscellaneousReferralSource": {
+		"keywords": ["source"],
+		"path": "miscellaneous.referralSource"
+	},
+	"miscellaneousUsername": {
+		"keywords": [],
+		"path": "miscellaneous.username"
+	},
+	"miscellaneousPassword": {
+		"keywords": [],
+		"path": "miscellaneous.password"
+	}
+}

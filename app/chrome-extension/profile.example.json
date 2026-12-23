@@ -12,14 +12,14 @@
 		"contact": {
 			"emails": [
 				{
-					"type": "personal",
+					"type": "",
 					"emailAddress": ""
 				}
 			],
 			"phones": [
 				{
-					"type": "mobile",
-					"category": "personal",
+					"type": "",
+					"category": "",
 					"countryCode": "",
 					"phoneNumber": ""
 				}
@@ -29,7 +29,7 @@
 			"addressLine1": "",
 			"addressLine2": "",
 			"city": "",
-			"state": "",
+			"state": [],
 			"zipCode": "",
 			"country": ""
 		},
@@ -62,8 +62,8 @@
 				"emails": [],
 				"phones": [
 					{
-						"type": "office",
-						"category": "institution",
+						"type": "",
+						"category": "",
 						"countryCode": "",
 						"phoneNumber": ""
 					}
@@ -93,25 +93,28 @@
 				"emails": [],
 				"phones": [
 					{
-						"type": "office",
-						"category": "company",
+						"type": "",
+						"category": "",
 						"countryCode": "",
 						"phoneNumber": ""
 					}
 				]
 			},
-			"supervisor": {
-				"name": "",
-				"contact": {
-					"emails": [],
-					"phones": []
+			"supervisors": [
+				{
+					"name": "",
+					"contact": {
+						"emails": [],
+						"phones": []
+					}
 				}
-			},
+			],
 			"responsibilities": "",
 			"summary": ""
 		}
 	],
-	"credentials": {
+	"miscellaneous": {
+		"referralSource": [],
 		"username": "",
 		"password": ""
 	}
