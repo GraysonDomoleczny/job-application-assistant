@@ -9,6 +9,7 @@ const ignored_jobs = [
 	"Talemexa",
 	"Motion Recruitment",
 	"Netrolynx AI",
+	"RecruiterForge",
 ];
 
 // Gets the active tab ID, and the domain of the current webpage.
