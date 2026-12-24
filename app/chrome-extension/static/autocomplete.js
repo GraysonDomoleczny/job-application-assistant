@@ -37,43 +37,115 @@ document
 						.toLowerCase();
 				}
 
-				function waitForOptions(timeout = 3000) {
-					return new Promise((resolve, reject) => {
-						const observer = new MutationObserver(() => {
-							const options = [
-								...document.querySelectorAll('[role="option"]'),
-							];
+				function waitForOptions(
+					index = null,
+					searchBox = false,
+					listboxId = null,
+				) {
+					return new Promise((resolve) => {
+						const isVisible = (el) => {
+							const style = getComputedStyle(el);
 
-							const visibleOptions = options.filter(
-								(option) => option.getClientRects().length > 0,
+							return (
+								el.getClientRects().length > 0 &&
+								style.visibility !== "hidden" &&
+								style.opacity !== "0"
 							);
+						};
 
-							if (visibleOptions.length > 0) {
-								clearTimeout(timer);
-								observer.disconnect();
-								resolve(visibleOptions);
-							}
-						});
+						const check = () => {
+							const element = searchBox
+								? [
+										...document.querySelectorAll(
+											'[data-automation-id="searchBox"]',
+										),
+									].filter(isVisible)[index]
+								: [
+										...document.querySelectorAll(
+											'[role="option"]',
+										),
+									].filter(isVisible);
 
-						const timer = setTimeout(() => {
+							if (
+								!element ||
+								(Array.isArray(element) && !element.length)
+							)
+								return;
+
 							observer.disconnect();
-							reject(
-								new Error("Dropdown options did not appear."),
-							);
-						}, timeout);
+							resolve(element);
+						};
+
+						const observer = new MutationObserver(check);
 
 						observer.observe(document.body, {
 							childList: true,
 							subtree: true,
 							attributes: true,
-							attributeFilter: ["class", "style", "aria-hidden"],
 						});
+
+						check();
 					});
+				}
+
+				function useSearchBox(searchBox, query) {
+					searchBox.focus();
+
+					const setter = Object.getOwnPropertyDescriptor(
+						HTMLInputElement.prototype,
+						"value",
+					).set;
+
+					setter.call(searchBox, query);
+					searchBox.dispatchEvent(
+						new Event("input", { bubbles: true }),
+					);
+
+					searchBox.dispatchEvent(
+						new KeyboardEvent("keydown", {
+							key: "Enter",
+							code: "Enter",
+							bubbles: true,
+						}),
+					);
+
+					searchBox.dispatchEvent(
+						new KeyboardEvent("keyup", {
+							key: "Enter",
+							code: "Enter",
+							bubbles: true,
+						}),
+					);
 				}
 
 				const fields = document.querySelectorAll(
 					"input, select, textarea, button",
 				);
+
+				const containers = document.querySelectorAll(
+					'[data-automation-id="multiselectInputContainer"]',
+				);
+
+				for (const [i, container] of containers.entries()) {
+					container.click();
+
+					const searchBox = await waitForOptions(i, true);
+					const attributes = getAttributes(searchBox);
+
+					if (attributes.includes("source--source")) {
+						useSearchBox(searchBox, "LinkedIn");
+
+						continue;
+					}
+					if (attributes.includes("phonenumber--countryphonecode")) {
+						useSearchBox(
+							searchBox,
+							"United States of America (+1)",
+						);
+
+						continue;
+					}
+				}
 
 				for (const field of fields) {
 					const attributes = getAttributes(field);
@@ -90,6 +162,13 @@ document
 							const value = getValue(profile, mapping.path);
 
 							field.value = value;
+							field.dispatchEvent(
+								new Event("input", { bubbles: true }),
+							);
+							field.dispatchEvent(
+								new Event("change", { bubbles: true }),
+							);
+
 							break;
 						} else if (
 							field.tagName === "BUTTON" &&

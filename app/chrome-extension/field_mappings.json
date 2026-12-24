@@ -16,7 +16,7 @@
 		"path": "personal.dateOfBirth"
 	},
 	"linkedin": {
-		"keywords": [],
+		"keywords": ["linkedin"],
 		"path": "personal.links.linkedin"
 	},
 	"github": {
