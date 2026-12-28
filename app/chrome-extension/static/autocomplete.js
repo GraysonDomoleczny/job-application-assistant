@@ -37,11 +37,24 @@ document
 						.toLowerCase();
 				}
 
-				function waitForOptions(
-					index = null,
-					searchBox = false,
-					listboxId = null,
-				) {
+				function getMapping(attributes) {
+					const matchingEntry = Object.entries(fieldMappings).find(
+						([, mapping]) =>
+							mapping.keywords.length > 0 &&
+							mapping.keywords.some((keyword) =>
+								attributes.includes(keyword),
+							),
+					);
+
+					if (!matchingEntry) return null;
+
+					const [mappingName, mapping] = matchingEntry;
+					const value = getValue(profile, mapping.path);
+
+					return { mappingName, mapping, value };
+				}
+
+				function waitForOptions(index = null, searchBox = false) {
 					return new Promise((resolve) => {
 						const isVisible = (el) => {
 							const style = getComputedStyle(el);
@@ -118,85 +131,89 @@ document
 					);
 				}
 
-				const fields = document.querySelectorAll(
-					"input, select, textarea, button",
+				const elements = document.querySelectorAll(
+					"input, select, textarea, button, [data-automation-id='multiselectInputContainer']",
 				);
 
-				const containers = document.querySelectorAll(
-					'[data-automation-id="multiselectInputContainer"]',
-				);
+				let multiselectIndex = 0;
 
-				for (const [i, container] of containers.entries()) {
-					container.click();
+				for (const element of elements) {
+					const attributes = getAttributes(element);
 
-					const searchBox = await waitForOptions(i, true);
-					const attributes = getAttributes(searchBox);
+					// 1. Handle multiselect containers
+					if (
+						element.matches(
+							'[data-automation-id="multiselectInputContainer"]',
+						)
+					) {
+						element.click();
 
-					if (attributes.includes("source--source")) {
-						useSearchBox(searchBox, "LinkedIn");
-
-						continue;
-					}
-					if (attributes.includes("phonenumber--countryphonecode")) {
-						useSearchBox(
-							searchBox,
-							"United States of America (+1)",
+						const searchBox = await waitForOptions(
+							multiselectIndex++,
+							true,
 						);
 
+						const result = getMapping(getAttributes(searchBox));
+
+						if (!result) continue;
+
+						const { value } = result;
+
+						useSearchBox(searchBox, value);
+
 						continue;
 					}
-				}
 
-				for (const field of fields) {
-					const attributes = getAttributes(field);
+					// 2. Find the matching mapping
+					const result = getMapping(attributes);
 
-					for (const mapping of Object.values(fieldMappings)) {
-						if (
-							["INPUT", "SELECT", "TEXTAREA"].includes(
-								field.tagName,
-							) &&
-							mapping.keywords.some((keyword) =>
-								attributes.includes(keyword),
-							)
-						) {
-							const value = getValue(profile, mapping.path);
+					if (!result) continue;
 
-							field.value = value;
-							field.dispatchEvent(
-								new Event("input", { bubbles: true }),
-							);
-							field.dispatchEvent(
-								new Event("change", { bubbles: true }),
-							);
+					const { mappingName, mapping, value } = result;
 
-							break;
-						} else if (
-							field.tagName === "BUTTON" &&
-							mapping.keywords.some((keyword) =>
-								attributes.includes(keyword),
-							)
-						) {
-							const value = getValue(profile, mapping.path);
-
-							field.click();
-
-							const options = await waitForOptions();
-
-							const values = Array.isArray(value)
-								? value
-								: [value];
-
-							const matchingOption = [...options].find((option) =>
-								values.some(
-									(value) =>
-										option.textContent.trim() === value,
-								),
-							);
-
-							matchingOption?.click();
-
-							break;
+					// 3. Handle radio buttons
+					if (element.type === "radio") {
+						if (String(element.value) === String(value)) {
+							element.click();
 						}
+
+						continue;
+					}
+
+					// 4. Handle buttons
+					if (element.tagName === "BUTTON") {
+						element.click();
+
+						const options = await waitForOptions();
+
+						const values = Array.isArray(value) ? value : [value];
+
+						const matchingOption = [...options].find((option) =>
+							values.some(
+								(value) => option.textContent.trim() === value,
+							),
+						);
+
+						matchingOption?.click();
+
+						continue;
+					}
+
+					// 5. Handle everything else
+					if (
+						["INPUT", "SELECT", "TEXTAREA"].includes(
+							element.tagName,
+						)
+					) {
+						element.value = value ?? "";
+
+						element.dispatchEvent(
+							new Event("input", { bubbles: true }),
+						);
+
+						element.dispatchEvent(
+							new Event("change", { bubbles: true }),
+						);
 					}
 				}
 			},

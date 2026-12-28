@@ -16,7 +16,7 @@
 		"path": "personal.dateOfBirth"
 	},
 	"linkedin": {
-		"keywords": ["linkedin"],
+		"keywords": [],
 		"path": "personal.links.linkedin"
 	},
 	"github": {
@@ -44,7 +44,7 @@
 		"path": "personal.contact.phones.0.category"
 	},
 	"phoneCountryCode1": {
-		"keywords": [],
+		"keywords": ["phonenumber--countryphonecode"],
 		"path": "personal.contact.phones.0.countryCode"
 	},
 	"phoneNumber1": {
@@ -319,10 +319,6 @@
 		"path": "experience.0.summary"
 	},
 
-	"miscellaneousReferralSource": {
-		"keywords": ["source"],
-		"path": "miscellaneous.referralSource"
-	},
 	"miscellaneousUsername": {
 		"keywords": [],
 		"path": "miscellaneous.username"
@@ -330,5 +326,13 @@
 	"miscellaneousPassword": {
 		"keywords": [],
 		"path": "miscellaneous.password"
+	},
+	"miscellaneousReferralSource": {
+		"keywords": ["source--source"],
+		"path": "miscellaneous.referralSource"
+	},
+	"miscellaneousPreviouslyWorked": {
+		"keywords": ["candidateispreviousworker"],
+		"path": "miscellaneous.previousWorker"
 	}
 }
