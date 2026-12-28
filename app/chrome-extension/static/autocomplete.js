@@ -23,73 +23,76 @@ document
 				function getValue(object, path) {
 					return path
 						.split(".")
-						.reduce((current, key) => current[key], object);
+						.reduce((current, key) => current?.[key], object);
 				}
 
-				function getAttributes(attribute) {
+				function getAttributes(element) {
 					return [
-						attribute.name,
-						attribute.id,
-						attribute.placeholder,
-						attribute.labels?.[0]?.textContent,
+						element.getAttribute("name"),
+						element.id,
+						element.getAttribute("placeholder"),
+						element.labels?.[0]?.textContent,
+						element.getAttribute("aria-label"),
 					]
+						.filter(Boolean)
 						.join(" ")
 						.toLowerCase();
 				}
 
 				function getMapping(attributes) {
-					const matchingEntry = Object.entries(fieldMappings).find(
-						([, mapping]) =>
-							mapping.keywords.length > 0 &&
-							mapping.keywords.some((keyword) =>
-								attributes.includes(keyword),
-							),
-					);
+					for (const [mappingName, mapping] of Object.entries(
+						fieldMappings,
+					)) {
+						if (
+							mapping.keywords?.some((keyword) =>
+								attributes.includes(keyword.toLowerCase()),
+							)
+						) {
+							return {
+								mappingName,
+								value: getValue(profile, mapping.path),
+							};
+						}
+					}
 
-					if (!matchingEntry) return null;
-
-					const [mappingName, mapping] = matchingEntry;
-					const value = getValue(profile, mapping.path);
-
-					return { mappingName, mapping, value };
+					return null;
 				}
 
-				function waitForOptions(index = null, searchBox = false) {
+				function waitForMatchingOption(values, timeout = 5000) {
 					return new Promise((resolve) => {
-						const isVisible = (el) => {
-							const style = getComputedStyle(el);
-
-							return (
-								el.getClientRects().length > 0 &&
-								style.visibility !== "hidden" &&
-								style.opacity !== "0"
-							);
-						};
-
-						const check = () => {
-							const element = searchBox
-								? [
-										...document.querySelectorAll(
-											'[data-automation-id="searchBox"]',
-										),
-									].filter(isVisible)[index]
-								: [
-										...document.querySelectorAll(
-											'[role="option"]',
-										),
-									].filter(isVisible);
-
-							if (
-								!element ||
-								(Array.isArray(element) && !element.length)
-							)
-								return;
-
-							observer.disconnect();
-							resolve(element);
-						};
+						const normalizedValues = values.map((value) =>
+							String(value).trim().toLowerCase(),
+						);
 
 						const observer = new MutationObserver(check);
+
+						const timer = setTimeout(() => {
+							observer.disconnect();
+							resolve(null);
+						}, timeout);
+
+						function check() {
+							const options = [
+								...document.querySelectorAll('[role="option"]'),
+							].filter(
+								(element) =>
+									element.getClientRects().length > 0 &&
+									getComputedStyle(element).visibility !==
+										"hidden",
+							);
+
+							const matchingOption = options.find((option) =>
+								normalizedValues.includes(
+									option.textContent.trim().toLowerCase(),
+								),
+							);
+
+							if (matchingOption) {
+								clearTimeout(timer);
+								observer.disconnect();
+								resolve(matchingOption);
+							}
+						}
 
 						observer.observe(document.body, {
 							childList: true,
@@ -101,7 +104,7 @@ document
 					});
 				}
 
-				function useSearchBox(searchBox, query) {
+				async function useSearchBox(searchBox, query) {
 					searchBox.focus();
 
 					const setter = Object.getOwnPropertyDescriptor(
@@ -109,15 +112,23 @@ document
 						"value",
 					).set;
 
-					setter.call(searchBox, query);
+					setter.call(
+						searchBox,
+						Array.isArray(query) ? query[0] : query,
+					);
+
 					searchBox.dispatchEvent(
 						new Event("input", { bubbles: true }),
 					);
+
+					await new Promise((resolve) => setTimeout(resolve, 300));
 
 					searchBox.dispatchEvent(
 						new KeyboardEvent("keydown", {
 							key: "Enter",
 							code: "Enter",
+							keyCode: 13,
+							which: 13,
 							bubbles: true,
 						}),
 					);
@@ -126,86 +137,97 @@ document
 						new KeyboardEvent("keyup", {
 							key: "Enter",
 							code: "Enter",
+							keyCode: 13,
+							which: 13,
 							bubbles: true,
 						}),
 					);
 				}
 
-				const elements = document.querySelectorAll(
-					"input, select, textarea, button, [data-automation-id='multiselectInputContainer']",
-				);
+				const selector =
+					"input, select, textarea, button, [data-automation-id='multiselectInputContainer']";
 
-				let multiselectIndex = 0;
+				const processedElements = [];
+				const pendingDropdowns = [];
 
-				for (const element of elements) {
-					const attributes = getAttributes(element);
+				while (true) {
+					const elements = document.querySelectorAll(selector);
+					const element = [...elements].find(
+						(element) => !processedElements.includes(element),
+					);
 
-					// 1. Handle multiselect containers
-					if (
-						element.matches(
-							'[data-automation-id="multiselectInputContainer"]',
-						)
-					) {
-						element.click();
+					if (!element) break;
 
-						const searchBox = await waitForOptions(
-							multiselectIndex++,
-							true,
-						);
+					processedElements.push(element);
 
-						const result = getMapping(getAttributes(searchBox));
-
-						if (!result) continue;
-
-						const { value } = result;
-
-						useSearchBox(searchBox, value);
-
-						continue;
-					}
-
-					// 2. Find the matching mapping
-					const result = getMapping(attributes);
+					const result = getMapping(getAttributes(element));
 
 					if (!result) continue;
 
-					const { mappingName, mapping, value } = result;
+					const { value } = result;
 
-					// 3. Handle radio buttons
-					if (element.type === "radio") {
-						if (String(element.value) === String(value)) {
+					// Handle multiselects
+					if (
+						element.matches(
+							'input[data-uxi-widget-type="selectinput"][data-uxi-multiselect-id]',
+						)
+					) {
+						await useSearchBox(element, value);
+						continue;
+					}
+
+					// Handle radio buttons
+					if (
+						element.matches('[role="radio"], input[type="radio"]')
+					) {
+						const radioValue =
+							element.value || element.textContent.trim();
+
+						const values = Array.isArray(value) ? value : [value];
+
+						if (
+							values.some(
+								(item) =>
+									String(item).toLowerCase() ===
+									String(radioValue).toLowerCase(),
+							)
+						) {
 							element.click();
 						}
 
 						continue;
 					}
 
-					// 4. Handle buttons
+					// Handle buttons
 					if (element.tagName === "BUTTON") {
-						element.click();
-
-						const options = await waitForOptions();
-
 						const values = Array.isArray(value) ? value : [value];
 
-						const matchingOption = [...options].find((option) =>
-							values.some(
-								(value) => option.textContent.trim() === value,
-							),
-						);
+						element.click();
 
-						matchingOption?.click();
+						const matchingOption =
+							await waitForMatchingOption(values);
+
+						if (matchingOption) {
+							matchingOption.click();
+						} else {
+							pendingDropdowns.push({
+								mappingName: result.mappingName,
+								value,
+							});
+
+							element.click();
+						}
 
 						continue;
 					}
 
-					// 5. Handle everything else
-					if (
-						["INPUT", "SELECT", "TEXTAREA"].includes(
-							element.tagName,
-						)
-					) {
-						element.value = value ?? "";
+					// Handle everything else
+					if (element.matches("input, select, textarea")) {
+						if (element.type === "checkbox") {
+							element.checked = Boolean(value);
+						} else {
+							element.value = value ?? "";
+						}
 
 						element.dispatchEvent(
 							new Event("input", { bubbles: true }),
@@ -214,6 +236,31 @@ document
 						element.dispatchEvent(
 							new Event("change", { bubbles: true }),
 						);
+					}
+				}
+
+				// Retry dropdowns that weren't ready earlier
+				for (const { mappingName, value } of pendingDropdowns) {
+					const button = [
+						...document.querySelectorAll("button"),
+					].find(
+						(element) =>
+							getMapping(getAttributes(element))?.mappingName ===
+							mappingName,
+					);
+
+					if (!button) continue;
+
+					const values = Array.isArray(value) ? value : [value];
+
+					button.click();
+
+					const matchingOption = await waitForMatchingOption(values);
+
+					if (matchingOption) {
+						matchingOption.click();
+					} else {
+						button.click();
 					}
 				}
 			},

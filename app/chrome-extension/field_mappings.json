@@ -36,7 +36,7 @@
 		"path": "personal.contact.emails.0.emailAddress"
 	},
 	"phoneType1": {
-		"keywords": [],
+		"keywords": ["phonenumber--phonetype"],
 		"path": "personal.contact.phones.0.type"
 	},
 	"phoneCategory1": {
@@ -48,7 +48,7 @@
 		"path": "personal.contact.phones.0.countryCode"
 	},
 	"phoneNumber1": {
-		"keywords": [],
+		"keywords": ["phonenumber--phonenumber"],
 		"path": "personal.contact.phones.0.phoneNumber"
 	},
 	"addressLine1": {
@@ -72,7 +72,7 @@
 		"path": "personal.location.zipCode"
 	},
 	"country": {
-		"keywords": [],
+		"keywords": ["country--country"],
 		"path": "personal.location.country"
 	},
 	"language1": {
