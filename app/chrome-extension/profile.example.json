@@ -1,121 +1,104 @@
 {
 	"personal": {
-		"firstName": "",
-		"middleName": "",
-		"lastName": "",
-		"dateOfBirth": "",
+		"firstName": "John",
+		"middleName": "Michael",
+		"lastName": "Smith",
+		"dateOfBirth": "2000-01-15",
 		"links": {
-			"linkedin": "",
-			"github": "",
-			"portfolio": ""
+			"linkedin": "https://www.linkedin.com/in/example",
+			"github": "https://github.com/example"
 		},
 		"contact": {
-			"emails": [
-				{
-					"type": "",
-					"emailAddress": ""
-				}
-			],
-			"phones": [
-				{
-					"type": "",
-					"category": "",
-					"countryCode": "",
-					"phoneNumber": ""
-				}
-			]
+			"email": {
+				"type": "personal",
+				"emailAddress": "john@example.com"
+			},
+			"phone": {
+				"type": "Mobile",
+				"category": "personal",
+				"countryCode": "United States of America (+1)",
+				"phoneNumber": "5551234567"
+			}
 		},
 		"location": {
-			"addressLine1": "",
-			"addressLine2": "",
-			"city": "",
-			"state": [],
-			"zipCode": "",
-			"country": ""
+			"addressLine1": "123 Main Street",
+			"city": "Chicago",
+			"state": ["Illinois", "IL"],
+			"zipCode": "60601",
+			"country": "United States of America"
 		},
-		"languages": [
-			{
-				"language": "",
-				"proficiency": ""
+		"language": {
+			"language": "English",
+			"proficiency": "Native"
+		}
+	},
+	"education": {
+		"institution": ["Example University", "Example Community College"],
+		"degree": ["Bachelor of Science", "Associate of Science"],
+		"major": ["Computer Science", "Information Technology"],
+		"status": ["Completed", "Completed"],
+		"startDate": ["2022-01-01", "2020-01-01"],
+		"graduationDate": ["2025-12-15", "2021-12-15"],
+		"gpa": ["3.8", "3.9"],
+		"location": {
+			"addressLine1": ["100 College Avenue", "200 Campus Drive"],
+			"city": ["Chicago", "Springfield"],
+			"state": ["Illinois", "Illinois"],
+			"zipCode": ["60601", "62701"],
+			"country": ["United States", "United States"]
+		},
+		"contact": {
+			"phone": {
+				"countryCode": ["1", "1"],
+				"phoneNumber": ["5551111111", "5552222222"]
 			}
+		},
+		"summary": [
+			"Bachelor of Science in Computer Science. Completed coursework in software development, databases, and networking.",
+			"Associate of Science in Information Technology. Completed coursework in programming, cybersecurity, and systems administration."
 		]
 	},
-	"education": [
-		{
-			"institution": "",
-			"degree": "",
-			"major": "",
-			"status": "",
-			"startDate": "",
-			"graduationDate": "",
-			"gpa": "",
-			"honors": "",
-			"location": {
-				"addressLine1": "",
-				"addressLine2": "",
-				"city": "",
-				"state": "",
-				"zipCode": "",
-				"country": ""
-			},
-			"contact": {
-				"emails": [],
-				"phones": [
-					{
-						"type": "",
-						"category": "",
-						"countryCode": "",
-						"phoneNumber": ""
-					}
-				]
-			},
-			"summary": ""
-		}
-	],
-	"experience": [
-		{
-			"company": "",
-			"position": "",
-			"type": "",
-			"status": "",
-			"startDate": "",
-			"endDate": "",
-			"reasonForLeaving": "",
-			"location": {
-				"addressLine1": "",
-				"addressLine2": "",
-				"city": "",
-				"state": "",
-				"zipCode": "",
-				"country": ""
-			},
-			"contact": {
-				"emails": [],
-				"phones": [
-					{
-						"type": "",
-						"category": "",
-						"countryCode": "",
-						"phoneNumber": ""
-					}
-				]
-			},
-			"supervisors": [
-				{
-					"name": "",
-					"contact": {
-						"emails": [],
-						"phones": []
-					}
-				}
-			],
-			"responsibilities": "",
-			"summary": ""
-		}
-	],
+	"experience": {
+		"company": ["Example Company"],
+		"position": ["Software Developer Intern"],
+		"type": ["Internship"],
+		"currentWork": ["false"],
+		"startDateDay": ["1"],
+		"startDateMonth": ["6"],
+		"startDateYear": ["2025"],
+		"endDateDay": ["31"],
+		"endDateMonth": ["8"],
+		"endDateYear": ["2025"],
+		"reasonForLeaving": ["Internship Completed"],
+		"generalLocation": ["Chicago, Illinois, United States"],
+		"location": {
+			"addressLine1": ["100 Business Road"],
+			"addressLine2": [""],
+			"city": ["Chicago"],
+			"state": ["Illinois"],
+			"zipCode": ["60601"],
+			"country": ["United States"]
+		},
+		"contact": {
+			"phone": {
+				"countryCode": ["1"],
+				"phoneNumber": ["5553333333"]
+			}
+		},
+		"supervisor": {
+			"name": ["Jane Doe"]
+		},
+		"responsibilities": [
+			"- Developed software applications using Python and SQL.\n- Integrated REST APIs with internal applications.\n- Tested and documented application functionality."
+		],
+		"summary": [
+			"- Developed software applications using Python.\n- Worked with SQL databases and REST APIs.\n- Assisted with software testing and documentation."
+		]
+	},
 	"miscellaneous": {
-		"referralSource": [],
-		"username": "",
-		"password": ""
+		"username": "john@example.com",
+		"password": "example-password",
+		"referralSource": "LinkedIn",
+		"previousWorker": "false"
 	}
 }
