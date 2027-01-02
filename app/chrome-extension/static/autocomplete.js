@@ -1,28 +1,30 @@
+// Runs when the autocomplete button is clicked
 document
 	.getElementById("autcompleteApplication")
 	.addEventListener("click", async () => {
+		// Get the currently active browser tab
 		const [tab] = await chrome.tabs.query({
 			active: true,
 			currentWindow: true,
 		});
 
-		const domain = new URL(tab.url).hostname;
+		// Retrieve data from profile and field_mappings
+		const profile = await (
+			await fetch(chrome.runtime.getURL("profile.json"))
+		).json();
 
-		const profileResponse = await fetch(
-			chrome.runtime.getURL("profile.json"),
-		);
-		const profile = await profileResponse.json();
+		const fieldMappings = await (
+			await fetch(chrome.runtime.getURL("field_mappings.json"))
+		).json();
 
-		const mappingResponse = await fetch(
-			chrome.runtime.getURL("field_mappings.json"),
-		);
-		const fieldMappings = await mappingResponse.json();
-
+		// Inject the script into the active tab and pass the profile and mappings
 		await chrome.scripting.executeScript({
 			target: { tabId: tab.id },
-			args: [fieldMappings, profile, domain],
-			func: async (fieldMappings, profile, domain) => {
-				function getMapping(element, educationNum, experienceNum) {
+			args: [fieldMappings, profile],
+			func: async (fieldMappings, profile) => {
+				// Find a matching field mapping based on the element's attributes
+				function findMapping(element, educationNum, experienceNum) {
+					// Collect identifying attributes from the HTML element
 					const attributes = [
 						element.name,
 						element.id,
@@ -31,6 +33,7 @@ document
 						.filter(Boolean)
 						.map((attribute) => attribute.toLowerCase());
 
+					// Check each mapping for a matching keyword
 					for (const [mappingName, mapping] of Object.entries(
 						fieldMappings,
 					)) {
@@ -41,6 +44,7 @@ document
 								),
 							)
 						) {
+							// Retrieve the corresponding value from the profile using its path
 							let value = mapping.path
 								.split(".")
 								.reduce(
@@ -48,14 +52,17 @@ document
 									profile,
 								);
 
+							// Select the correct education entry
 							if (mapping.path.startsWith("education.")) {
 								value = value[educationNum];
 							}
 
+							// Select the correct work experience entry
 							if (mapping.path.startsWith("experience.")) {
 								value = value[experienceNum];
 							}
 
+							// Return the mapping name and corresponding profile value
 							return { mappingName, value };
 						}
 					}
@@ -202,7 +209,7 @@ document
 				let experienceContainers = [];
 				let educationContainers = [];
 
-				if (domain.endsWith("myworkdayjobs.com")) {
+				if (window.location.hostname.endsWith("myworkdayjobs.com")) {
 					try {
 						section = document.querySelector(
 							'[aria-labelledby="Work-Experience-section"]',
@@ -307,7 +314,7 @@ document
 						(container) => container.contains(element),
 					);
 
-					const result = getMapping(
+					const result = findMapping(
 						element,
 						educationIndex,
 						experienceIndex,
@@ -408,7 +415,7 @@ document
 						...document.querySelectorAll("button"),
 					].find(
 						(element) =>
-							getMapping(element)?.mappingName === mappingName,
+							findMapping(element)?.mappingName === mappingName,
 					);
 
 					if (!button) continue;
