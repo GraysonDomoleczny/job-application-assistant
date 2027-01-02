@@ -1,6 +1,6 @@
 {
 	"firstName": {
-		"keywords": ["firstname"],
+		"keywords": ["firstname", "first"],
 		"path": "personal.firstName"
 	},
 	"middleName": {
@@ -8,19 +8,30 @@
 		"path": "personal.middleName"
 	},
 	"lastName": {
-		"keywords": ["lastname"],
+		"keywords": ["lastname", "last"],
 		"path": "personal.lastName"
+	},
+	"fullName": {
+		"keywords": ["nameid", "name"],
+		"path": "personal.fullName"
+	},
+	"middleInitial": {
+		"keywords": ["middle"],
+		"path": "personal.middleInitial"
 	},
 	"dateOfBirth": {
 		"keywords": [],
 		"path": "personal.dateOfBirth"
 	},
 	"linkedin": {
-		"keywords": ["socialNetworkAccounts--linkedInAccount"],
+		"keywords": [
+			"socialNetworkAccounts--linkedInAccount",
+			"urls[LinkedIn]"
+		],
 		"path": "personal.links.linkedin"
 	},
 	"github": {
-		"keywords": [],
+		"keywords": ["urls[GitHub]"],
 		"path": "personal.links.github"
 	},
 	"emailtype": {
@@ -28,7 +39,7 @@
 		"path": "personal.contact.email.type"
 	},
 	"emailaddress": {
-		"keywords": [],
+		"keywords": ["emailid", "email"],
 		"path": "personal.contact.email.emailAddress"
 	},
 	"phoneType": {
@@ -40,15 +51,15 @@
 		"path": "personal.contact.phone.category"
 	},
 	"phoneCountryCode": {
-		"keywords": ["phonenumber--countryphonecode"],
+		"keywords": ["phonenumber--countryphonecode", "idCountryCode"],
 		"path": "personal.contact.phone.countryCode"
 	},
 	"phoneNumber": {
-		"keywords": ["phonenumber--phonenumber"],
+		"keywords": ["phonenumber--phonenumber", "phone"],
 		"path": "personal.contact.phone.phoneNumber"
 	},
 	"addressLine1": {
-		"keywords": ["addressline1"],
+		"keywords": ["addressline1", "address"],
 		"path": "personal.location.addressLine1"
 	},
 	"city": {
@@ -60,11 +71,11 @@
 		"path": "personal.location.state"
 	},
 	"zipCode": {
-		"keywords": ["postalcode"],
+		"keywords": ["postalcode", "zip"],
 		"path": "personal.location.zipCode"
 	},
 	"country": {
-		"keywords": ["country--country"],
+		"keywords": ["country--country", "react-select-hs-ls-a-live-region"],
 		"path": "personal.location.country"
 	},
 	"language": {
@@ -142,7 +153,10 @@
 		"path": "experience.company"
 	},
 	"experiencePosition": {
-		"keywords": ["workExperience-\\d+--jobTitle"],
+		"keywords": [
+			"workExperience-\\d+--jobTitle",
+			"NewWorkExperience_JobTitle\\d*"
+		],
 		"path": "experience.position"
 	},
 	"experienceType": {

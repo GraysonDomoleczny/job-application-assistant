@@ -15,8 +15,8 @@ async function copyToClipboard(value) {
 const clipboardButtons = {
 	linkedinToClipboard: () => profile.personal.links.linkedin,
 	githubToClipboard: () => profile.personal.links.github,
-	lewisDescToClipboard: () => profile.education[0].summary,
-	codDescToClipboard: () => profile.education[1].summary,
+	lewisDescToClipboard: () => profile.education.summary[0],
+	codDescToClipboard: () => profile.education.summary[1],
 	reyesAddressToClipboard: () =>
 		[
 			profile.experience[0].location.addressLine1,

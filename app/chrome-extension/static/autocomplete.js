@@ -22,56 +22,43 @@ document
 			target: { tabId: tab.id },
 			args: [fieldMappings, profile, domain],
 			func: async (fieldMappings, profile, domain) => {
-				function getValue(object, path) {
-					return path
-						.split(".")
-						.reduce((current, key) => current?.[key], object);
-				}
-
-				function getAttributes(element) {
-					return [
-						element.getAttribute("name"),
+				function getMapping(element, educationNum, experienceNum) {
+					const attributes = [
+						element.name,
 						element.id,
-						element.getAttribute("placeholder"),
-						element.labels?.[0]?.textContent,
 						element.getAttribute("aria-label"),
 					]
 						.filter(Boolean)
-						.join(" ")
-						.toLowerCase();
-				}
+						.map((attribute) => attribute.toLowerCase());
 
-				function getMapping(
-					attributes,
-					educationNum = null,
-					experienceNum = null,
-				) {
 					for (const [mappingName, mapping] of Object.entries(
 						fieldMappings,
 					)) {
 						if (
-							mapping.keywords?.some((keyword) =>
-								new RegExp(keyword, "i").test(attributes),
+							mapping.keywords.some((keyword) =>
+								attributes.some((attribute) =>
+									new RegExp(keyword).test(attribute),
+								),
 							)
 						) {
-							let value = getValue(profile, mapping.path);
+							let value = mapping.path
+								.split(".")
+								.reduce(
+									(currentPath, key) => currentPath[key],
+									profile,
+								);
 
 							if (mapping.path.startsWith("education.")) {
-								value = value?.[educationNum];
+								value = value[educationNum];
 							}
 
 							if (mapping.path.startsWith("experience.")) {
-								value = value?.[experienceNum];
+								value = value[experienceNum];
 							}
 
-							return {
-								mappingName,
-								value,
-							};
+							return { mappingName, value };
 						}
 					}
-
-					return null;
 				}
 
 				function waitForMatchingOption(values) {
@@ -321,7 +308,7 @@ document
 					);
 
 					const result = getMapping(
-						getAttributes(element),
+						element,
 						educationIndex,
 						experienceIndex,
 					);
@@ -421,8 +408,7 @@ document
 						...document.querySelectorAll("button"),
 					].find(
 						(element) =>
-							getMapping(getAttributes(element))?.mappingName ===
-							mappingName,
+							getMapping(element)?.mappingName === mappingName,
 					);
 
 					if (!button) continue;

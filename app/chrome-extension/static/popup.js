@@ -17,6 +17,7 @@ const ignored_jobs = [
 	"TalentAlly",
 	"Superworq",
 	"Underdog: Verified engineers. Interview-ready. Searching confidentially. And companies apply to you",
+	"Swooped",
 ];
 
 // Gets the active tab ID, and the domain of the current webpage.
